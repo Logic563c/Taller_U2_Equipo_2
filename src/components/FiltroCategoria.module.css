@@ -1,0 +1,35 @@
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-base);
+}
+
+.filtro {
+  min-block-size: 44px;
+  padding: var(--espacio-base) calc(1.5 * var(--espacio-base));
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-control);
+  background-color: var(--color-superficie);
+  color: var(--color-principal);
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 550;
+}
+
+.filtro:hover {
+  border-color: var(--color-enlace);
+  background-color: var(--color-boton-secundario);
+}
+
+.filtro[aria-pressed="true"] {
+  border-color: var(--color-principal);
+  background-color: var(--color-principal);
+  color: var(--color-superficie);
+  font-weight: 700;
+}
+
+@media (min-width: 48rem) {
+  .filtro {
+    padding-inline: calc(2.5 * var(--espacio-base));
+  }
+}

@@ -1,12 +1,18 @@
-import { useEffect, useId, useState } from 'react'
+import { useEffect, useState } from 'react'
 import CatalogoServicios from './components/CatalogoServicios.jsx'
+import FiltroCategoria from './components/FiltroCategoria.jsx'
 import Footer from './components/Footer.jsx'
 import Header from './components/Header.jsx'
+import Hero from './components/Hero.jsx'
+import Nosotros from './components/Nosotros.jsx'
 import ResumenCotizacion from './components/ResumenCotizacion.jsx'
+import Seccion from './components/Seccion.jsx'
 import { servicios } from './data/servicios.js'
 import styles from './App.module.css'
 
 const claveCotizacion = 'techsolutions-cotizacion'
+const todasLasCategorias = 'Todos'
+const categorias = [todasLasCategorias, ...new Set(servicios.map((servicio) => servicio.categoria))]
 
 function leerCotizacion() {
   try {
@@ -29,7 +35,10 @@ function leerCotizacion() {
 
 function App() {
   const [idsCotizacion, setIdsCotizacion] = useState(leerCotizacion)
-  const idCatalogo = useId()
+  const [categoriaActiva, setCategoriaActiva] = useState(todasLasCategorias)
+  const serviciosVisibles = categoriaActiva === todasLasCategorias
+    ? servicios
+    : servicios.filter((servicio) => servicio.categoria === categoriaActiva)
   const serviciosCotizados = idsCotizacion.map((id) => (
     servicios.find((servicio) => servicio.id === id)
   ))
@@ -62,29 +71,33 @@ function App() {
   return (
     <>
       <Header cantidadCotizada={serviciosCotizados.length} />
-      <main>
-        <div className={styles.pagina}>
-          <h1 className={styles.titulo}>TechSolutions</h1>
-          <p className={styles.descripcion} id="nosotros" tabIndex={-1}>
-            Servicios tecnológicos para personas y pequeñas empresas.
-          </p>
-
-          <section className={styles.catalogo} id="servicios" tabIndex={-1} aria-labelledby={idCatalogo}>
-            <h2 className={styles.tituloCatalogo} id={idCatalogo}>Nuestros servicios</h2>
+      <main className={styles.pagina}>
+        <Hero />
+        <div className={styles.catalogo}>
+          <Seccion title="Nuestros servicios" id="servicios">
+            <FiltroCategoria
+              categorias={categorias}
+              categoriaActiva={categoriaActiva}
+              onCambiarCategoria={setCategoriaActiva}
+            />
             <CatalogoServicios
-              servicios={servicios}
+              servicios={serviciosVisibles}
               idsCotizacion={idsCotizacion}
               onAgregar={agregarServicio}
             />
-          </section>
+          </Seccion>
         </div>
-
-        <ResumenCotizacion
-          serviciosCotizados={serviciosCotizados}
-          total={total}
-          onEliminar={eliminarServicio}
-          onVaciar={vaciarCotizacion}
-        />
+        <div className={styles.cotizacion}>
+          <Seccion title="Mi cotización" id="cotizacion">
+            <ResumenCotizacion
+              serviciosCotizados={serviciosCotizados}
+              total={total}
+              onEliminar={eliminarServicio}
+              onVaciar={vaciarCotizacion}
+            />
+          </Seccion>
+        </div>
+        <Nosotros />
       </main>
       <Footer />
     </>
