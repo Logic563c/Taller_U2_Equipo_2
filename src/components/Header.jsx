@@ -24,7 +24,7 @@ export default function Header({ cantidadCotizada }) {
           aria-label={`Mi cotización, ${cantidad}`}
         >
           <img src={iconoCotizacion} alt="" width="20" height="20" />
-          <span>Mi cotización</span>
+          <span>Mi cotización</span>{' '}
           <span className={styles.cantidad} aria-hidden="true">{cantidadCotizada}</span>
         </a>
       </div>
