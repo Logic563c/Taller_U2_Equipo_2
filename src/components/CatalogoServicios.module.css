@@ -1,0 +1,35 @@
+.rejilla {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(2 * var(--espacio-base));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.elemento {
+  display: flex;
+  min-inline-size: 0;
+}
+
+.sinResultados {
+  margin: 0;
+  padding: calc(3 * var(--espacio-base));
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-panel);
+  color: var(--color-texto-secundario);
+  background-color: var(--color-superficie);
+}
+
+@media (min-width: 44rem) {
+  .rejilla {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 70rem) {
+  .rejilla {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: calc(3 * var(--espacio-base));
+  }
+}
