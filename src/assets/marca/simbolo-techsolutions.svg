@@ -1,0 +1,8 @@
+<svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+  <g id="simbolo-techsolutions">
+    <rect x="0" y="0" width="40" height="40" rx="12" fill="#1F3A5F" />
+    <path d="M10.5 14h18.5M19 14v15m0-7h7.5l4.2 4.2" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="30.7" cy="26.2" r="2.35" fill="#94BBFF" />
+    <circle cx="29.4" cy="14" r="2.35" fill="#94BBFF" />
+  </g>
+</svg>

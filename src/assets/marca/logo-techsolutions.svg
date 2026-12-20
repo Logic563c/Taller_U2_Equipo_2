@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="es" width="336" height="96" viewBox="0 0 336 96" role="img" aria-labelledby="titulo-documento descripcion-documento" id="techsolutions-logotipo">
+<title id="titulo-documento">Logotipo de TechSolutions</title>
+<desc id="descripcion-documento">Marca vectorial con un monograma T de circuito y el nombre TechSolutions.</desc>
+<g id="simbolo-techsolutions" transform="translate(8 12) scale(1.8)"><rect x="0" y="0" width="40" height="40" rx="12" fill="#1F3A5F"/><path d="M10.5 14h18.5M19 14v15m0-7h7.5l4.2 4.2" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30.7" cy="26.2" r="2.35" fill="#94BBFF"/><circle cx="29.4" cy="14" r="2.35" fill="#94BBFF"/>
+</g>
+<g id="nombre-techsolutions">
+<text x="100" y="61" font-family="Inter, Segoe UI, sans-serif" font-size="35" font-weight="750" fill="#1F3A5F" letter-spacing="-0.9" data-background="#FFFFFF" data-max-width="250">TechSolutions</text>
+</g>
+</svg>
