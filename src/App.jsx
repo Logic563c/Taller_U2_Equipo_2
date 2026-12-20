@@ -1,16 +1,45 @@
-import { useId, useState } from 'react'
+import { useEffect, useId, useState } from 'react'
 import simboloTechSolutions from './assets/marca/simbolo-techsolutions.svg'
 import CatalogoServicios from './components/CatalogoServicios.jsx'
 import { servicios } from './data/servicios.js'
 import styles from './App.module.css'
 
+const claveCotizacion = 'techsolutions-cotizacion'
+
+function leerCotizacion() {
+  try {
+    const datosGuardados = window.localStorage.getItem(claveCotizacion)
+    const idsGuardados = JSON.parse(datosGuardados ?? '[]')
+
+    if (!Array.isArray(idsGuardados)) {
+      return []
+    }
+
+    const idsValidos = idsGuardados.filter((id) => (
+      servicios.some((servicio) => servicio.id === id)
+    ))
+
+    return [...new Set(idsValidos)]
+  } catch {
+    return []
+  }
+}
+
 function App() {
-  const [idsCotizacion, setIdsCotizacion] = useState([])
+  const [idsCotizacion, setIdsCotizacion] = useState(leerCotizacion)
   const idCatalogo = useId()
   const cantidadCotizada = idsCotizacion.length
   const mensajeCotizacion = cantidadCotizada === 1
     ? '1 servicio agregado a la cotización.'
     : `${cantidadCotizada} servicios agregados a la cotización.`
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(claveCotizacion, JSON.stringify(idsCotizacion))
+    } catch {
+      return
+    }
+  }, [idsCotizacion])
 
   function agregarServicio(id) {
     setIdsCotizacion((idsActuales) => (
