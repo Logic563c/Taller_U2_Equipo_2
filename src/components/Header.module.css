@@ -1,0 +1,118 @@
+.encabezado {
+  border-block-end: 1px solid var(--color-borde);
+  background-color: var(--color-superficie);
+}
+
+.contenido {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "logo cotizacion"
+    "navegacion navegacion";
+  reading-flow: grid-rows;
+  align-items: center;
+  column-gap: var(--espacio-base);
+  inline-size: min(calc(100% - 2 * var(--margen-lateral)), var(--ancho-contenedor));
+  margin-inline: auto;
+  padding-block-start: calc(1.5 * var(--espacio-base));
+}
+
+.logo {
+  display: flex;
+  grid-area: logo;
+  align-items: center;
+  inline-size: 160px;
+  max-inline-size: 100%;
+  min-block-size: 44px;
+  border-radius: var(--radio-control);
+}
+
+.navegacion {
+  display: flex;
+  grid-area: navegacion;
+  flex-wrap: wrap;
+  column-gap: clamp(1.5rem, 7vw, 2.75rem);
+  margin-block-start: calc(1.5 * var(--espacio-base));
+  border-block-start: 1px solid var(--color-borde);
+}
+
+.navegacion a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  color: var(--color-texto);
+  font-size: 0.875rem;
+  font-weight: 550;
+  text-decoration: none;
+}
+
+.navegacion a:hover,
+:global(body:not(:has(:target))) .navegacion a[href='#inicio'],
+:global(body:has(#inicio:target)) .navegacion a[href='#inicio'],
+:global(body:has(#servicios:target)) .navegacion a[href='#servicios'],
+:global(body:has(#nosotros:target)) .navegacion a[href='#nosotros'] {
+  color: var(--color-enlace);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+}
+
+.cotizacion {
+  display: inline-flex;
+  grid-area: cotizacion;
+  align-items: center;
+  justify-self: end;
+  gap: var(--espacio-base);
+  min-block-size: 44px;
+  padding-inline: var(--espacio-base);
+  border-radius: var(--radio-control);
+  color: var(--color-principal);
+  background-color: var(--color-boton-secundario);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.cotizacion:hover {
+  color: var(--color-enlace);
+  background-color: color-mix(in srgb, var(--color-boton-secundario) 82%, var(--color-acento));
+}
+
+.cotizacion img {
+  flex: 0 0 auto;
+}
+
+.cantidad {
+  display: grid;
+  place-items: center;
+  min-inline-size: 24px;
+  min-block-size: 24px;
+  border-radius: var(--espacio-base);
+  color: var(--color-enlace);
+  background-color: var(--color-superficie);
+  font-size: 0.75rem;
+}
+
+@media (min-width: 44rem) {
+  .contenido {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-areas: "logo navegacion cotizacion";
+    gap: calc(3 * var(--espacio-base));
+    min-block-size: 88px;
+    padding-block: var(--espacio-base);
+  }
+
+  .logo {
+    inline-size: 192px;
+  }
+
+  .navegacion {
+    margin-block-start: 0;
+    border-block-start: 0;
+  }
+
+  .cotizacion {
+    padding-inline: calc(1.5 * var(--espacio-base));
+    font-size: 0.875rem;
+  }
+}

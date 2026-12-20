@@ -1,6 +1,8 @@
 import { useEffect, useId, useState } from 'react'
-import simboloTechSolutions from './assets/marca/simbolo-techsolutions.svg'
 import CatalogoServicios from './components/CatalogoServicios.jsx'
+import Footer from './components/Footer.jsx'
+import Header from './components/Header.jsx'
+import ResumenCotizacion from './components/ResumenCotizacion.jsx'
 import { servicios } from './data/servicios.js'
 import styles from './App.module.css'
 
@@ -28,10 +30,12 @@ function leerCotizacion() {
 function App() {
   const [idsCotizacion, setIdsCotizacion] = useState(leerCotizacion)
   const idCatalogo = useId()
-  const cantidadCotizada = idsCotizacion.length
-  const mensajeCotizacion = cantidadCotizada === 1
-    ? '1 servicio agregado a la cotización.'
-    : `${cantidadCotizada} servicios agregados a la cotización.`
+  const serviciosCotizados = idsCotizacion.map((id) => (
+    servicios.find((servicio) => servicio.id === id)
+  ))
+  const total = serviciosCotizados.reduce((centavos, servicio) => (
+    centavos + Math.round(servicio.precio * 100)
+  ), 0) / 100
 
   useEffect(() => {
     try {
@@ -47,26 +51,43 @@ function App() {
     ))
   }
 
-  return (
-    <main className={styles.pagina}>
-      <h1 className={styles.titulo}>
-        <img src={simboloTechSolutions} width="40" height="40" alt="" />
-        TechSolutions
-      </h1>
-      <p className={styles.descripcion}>
-        Servicios tecnológicos para personas y pequeñas empresas.
-      </p>
+  function eliminarServicio(id) {
+    setIdsCotizacion((idsActuales) => idsActuales.filter((idActual) => idActual !== id))
+  }
 
-      <section className={styles.catalogo} aria-labelledby={idCatalogo}>
-        <h2 className={styles.tituloCatalogo} id={idCatalogo}>Nuestros servicios</h2>
-        <CatalogoServicios
-          servicios={servicios}
-          idsCotizacion={idsCotizacion}
-          onAgregar={agregarServicio}
+  function vaciarCotizacion() {
+    setIdsCotizacion([])
+  }
+
+  return (
+    <>
+      <Header cantidadCotizada={serviciosCotizados.length} />
+      <main>
+        <div className={styles.pagina}>
+          <h1 className={styles.titulo}>TechSolutions</h1>
+          <p className={styles.descripcion} id="nosotros" tabIndex={-1}>
+            Servicios tecnológicos para personas y pequeñas empresas.
+          </p>
+
+          <section className={styles.catalogo} id="servicios" tabIndex={-1} aria-labelledby={idCatalogo}>
+            <h2 className={styles.tituloCatalogo} id={idCatalogo}>Nuestros servicios</h2>
+            <CatalogoServicios
+              servicios={servicios}
+              idsCotizacion={idsCotizacion}
+              onAgregar={agregarServicio}
+            />
+          </section>
+        </div>
+
+        <ResumenCotizacion
+          serviciosCotizados={serviciosCotizados}
+          total={total}
+          onEliminar={eliminarServicio}
+          onVaciar={vaciarCotizacion}
         />
-        <p className={styles.estadoCotizacion} role="status">{mensajeCotizacion}</p>
-      </section>
-    </main>
+      </main>
+      <Footer />
+    </>
   )
 }
 

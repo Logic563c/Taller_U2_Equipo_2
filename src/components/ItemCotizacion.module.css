@@ -1,0 +1,70 @@
+.item {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 44px;
+  grid-template-areas:
+    "icono nombre eliminar"
+    "icono precio eliminar";
+  column-gap: var(--espacio-base);
+  align-items: center;
+  padding: var(--espacio-base);
+  border: 1px solid color-mix(in srgb, var(--color-borde) 55%, var(--color-superficie));
+  border-radius: var(--radio-control);
+  background-color: var(--color-fondo);
+  font-size: 0.875rem;
+}
+
+.icono {
+  display: grid;
+  grid-area: icono;
+  place-items: center;
+  inline-size: 36px;
+  block-size: 36px;
+  border-radius: var(--radio-control);
+  background-color: var(--color-boton-secundario);
+}
+
+.nombre {
+  grid-area: nombre;
+  color: var(--color-principal);
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.precio {
+  grid-area: precio;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.eliminar {
+  display: grid;
+  grid-area: eliminar;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--color-eliminar) 30%, var(--color-superficie));
+  border-radius: var(--radio-control);
+  background-color: var(--color-superficie);
+  cursor: pointer;
+}
+
+.eliminar:hover {
+  border-color: var(--color-eliminar);
+  background-color: color-mix(in srgb, var(--color-eliminar) 7%, var(--color-superficie));
+}
+
+@media (min-width: 44rem) {
+  .item {
+    grid-template-columns: 38px minmax(0, 1fr) auto 44px;
+    grid-template-areas: "icono nombre precio eliminar";
+    column-gap: calc(1.5 * var(--espacio-base));
+    padding-inline: calc(1.5 * var(--espacio-base));
+    font-size: 0.9375rem;
+  }
+
+  .icono {
+    inline-size: 38px;
+    block-size: 38px;
+  }
+}
