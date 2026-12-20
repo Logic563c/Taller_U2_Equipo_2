@@ -1,0 +1,98 @@
+.hero {
+  display: grid;
+  gap: calc(1.5 * var(--espacio-base));
+  inline-size: min(calc(100% - 2 * var(--margen-lateral)), var(--ancho-contenedor));
+  margin: calc(3 * var(--espacio-base)) auto 0;
+  padding: calc(3.5 * var(--espacio-base)) calc(2.75 * var(--espacio-base)) calc(2 * var(--espacio-base));
+  border-radius: var(--radio-panel);
+  background-color: var(--color-hero);
+}
+
+.contenido {
+  min-inline-size: 0;
+}
+
+.titulo {
+  margin: 0;
+  color: var(--color-principal);
+  font-size: 2rem;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+
+.titulo span {
+  display: block;
+  color: var(--color-enlace);
+}
+
+.descripcion {
+  max-inline-size: 17rem;
+  margin: calc(2 * var(--espacio-base)) 0;
+  color: var(--color-texto-secundario);
+  font-size: 0.96875rem;
+}
+
+.explorar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(2 * var(--espacio-base));
+  min-block-size: 48px;
+  padding: var(--espacio-base) calc(2.5 * var(--espacio-base));
+  border-radius: var(--radio-control);
+  background-color: var(--color-principal);
+  color: var(--color-superficie);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.explorar:hover {
+  background-color: var(--color-enlace);
+}
+
+.explorar svg {
+  flex: none;
+}
+
+.ilustracion {
+  justify-self: center;
+  inline-size: min(100%, 288px);
+  block-size: auto;
+}
+
+@media (min-width: 48rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    align-items: center;
+    gap: calc(3 * var(--espacio-base));
+    min-block-size: 400px;
+    padding: clamp(2rem, 3.34vw, 3rem);
+  }
+
+  .titulo {
+    font-size: clamp(2.125rem, 4.32vw, 3.8125rem);
+    line-height: 1.24;
+  }
+
+  .descripcion {
+    max-inline-size: 30rem;
+    margin-block-end: calc(3.5 * var(--espacio-base));
+    font-size: clamp(1rem, 1.25vw, 1.125rem);
+  }
+
+  .ilustracion {
+    inline-size: 100%;
+  }
+}
+
+@media (min-width: 70rem) {
+  .hero {
+    min-block-size: 456px;
+  }
+
+  .ilustracion {
+    margin-block-end: calc(5 * var(--espacio-base));
+  }
+}

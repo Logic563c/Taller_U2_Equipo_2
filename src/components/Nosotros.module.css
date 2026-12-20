@@ -1,0 +1,45 @@
+.nosotros {
+  display: grid;
+  align-items: center;
+  gap: calc(2 * var(--espacio-base));
+  inline-size: min(calc(100% - 2 * var(--margen-lateral)), var(--ancho-contenedor));
+  margin: calc(3 * var(--espacio-base)) auto 0;
+  padding: calc(3 * var(--espacio-base));
+  border-radius: var(--radio-panel);
+  background-color: var(--color-principal);
+  color: var(--color-texto-sobre-principal);
+  scroll-margin-block-start: var(--espacio-base);
+}
+
+.titulo {
+  margin: 0;
+  color: var(--color-superficie);
+  font-size: 1.75rem;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+
+.descripcion {
+  max-inline-size: 35rem;
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+@media (min-width: 48rem) {
+  .nosotros {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 0;
+    min-block-size: 184px;
+    margin: calc(4 * var(--espacio-base)) auto calc(2 * var(--espacio-base));
+    padding: clamp(2rem, 3.34vw, 3rem);
+  }
+
+  .titulo {
+    font-size: clamp(2rem, 3vw, 2.75rem);
+  }
+
+  .descripcion {
+    font-size: clamp(1rem, 1.25vw, 1.125rem);
+  }
+}

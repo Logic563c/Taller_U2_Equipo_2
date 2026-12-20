@@ -1,31 +1,35 @@
 .pagina {
-  inline-size: calc(100% - 2 * var(--margen-lateral));
-  max-inline-size: var(--ancho-contenedor);
-  margin-inline: auto;
-  padding-block: calc(6 * var(--espacio-base));
-}
-
-.titulo {
-  margin: 0;
-  color: var(--color-principal);
-  font-size: clamp(2rem, 1.5rem + 1.5vw, 3rem);
-  line-height: 1.2;
-}
-
-.descripcion {
-  margin: calc(2 * var(--espacio-base)) 0 0;
-  color: var(--color-texto-secundario);
-  scroll-margin-block-start: var(--espacio-base);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .catalogo {
-  margin-block-start: calc(6 * var(--espacio-base));
-  scroll-margin-block-start: var(--espacio-base);
+  padding-block: calc(4 * var(--espacio-base)) calc(5 * var(--espacio-base));
 }
 
-.tituloCatalogo {
-  margin: 0 0 calc(3 * var(--espacio-base));
-  color: var(--color-principal);
-  font-size: clamp(1.8125rem, 1.5rem + 1.25vw, 2.625rem);
-  line-height: 1.2;
+.cotizacion {
+  padding-block: calc(4 * var(--espacio-base));
+  background-color: var(--color-cotizacion);
+}
+
+@media (min-width: 64rem) {
+  .catalogo {
+    padding-block-start: calc(6 * var(--espacio-base));
+  }
+
+  .cotizacion {
+    padding-block: calc(4.5 * var(--espacio-base));
+  }
+
+  .cotizacion > section {
+    grid-template-columns: minmax(0, 368px) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    row-gap: var(--espacio-base);
+  }
+
+  .cotizacion > section > h2 {
+    grid-area: 1 / 1;
+    padding-block-start: calc(5 * var(--espacio-base));
+  }
 }
